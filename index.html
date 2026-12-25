@@ -2,6 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>
+if(location.protocol==='http:' && location.hostname==='play.usefulweblab.com'){
+  location.replace('https://play.usefulweblab.com'+location.pathname+location.search+location.hash)
+}
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sproutway — Daily Water Puzzle | Rotate Paths to Grow Flowers</title>
 <meta name="description" content="Play Sproutway, a free daily pipe puzzle. Rotate the garden paths, connect the spring and make every flower bloom. One shared puzzle daily and unlimited practice.">
@@ -77,6 +82,7 @@
 <template id="policy">
 <p>Sproutway by Useful Web Lab runs in your browser. Your garden, streak, sound and privacy choices stay in local storage. Clearing site data removes them.</p>
 <p>GitHub Pages handles requests and may log IP addresses for security. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy</a>.</p>
+<p>Cloudflare delivers this site and may collect performance and security data independently of the Google Analytics setting. See <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare privacy</a>.</p>
 <p>If you allow Google Analytics, Google uses cookies to measure visits, referrals, starts, hints, completions and sharing actions. No ad personalization. You can change your choice here. <a href="https://policies.google.com/technologies/partner-sites">How Google uses data</a>.</p>
 <p id="choice"></p>
 <button id="allow" class="primary">Allow analytics</button>
