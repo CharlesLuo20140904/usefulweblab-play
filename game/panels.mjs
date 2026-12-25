@@ -1,7 +1,7 @@
 import {date,day,title,time} from './puzzle.mjs'
 import {stats,read} from './storage.mjs'
 import {show,el,dialog} from './ui.mjs'
-import {share,image} from './share.mjs'
+import {share,image,challenge} from './share.mjs'
 import {privacy} from './metrics.mjs'
 
 function scores(metrics) {
@@ -25,6 +25,18 @@ export function confirmAction(text,action){
   show(text,'<p class="center">This changes the current garden.</p><button id="yes" class="primary">Continue</button><button id="no">Cancel</button>')
   el('yes').onclick=()=>{ dialog.close(); action() }
   el('no').onclick=()=>dialog.close()
+}
+
+export function invite(game){
+  show('Challenge a friend','<p>Send this garden to a friend. You’ll both start with the same paths. No answers or progress are included.</p>'+
+    '<textarea readonly aria-label="Garden link"></textarea>'+
+    (navigator.share?'<button id="send" class="primary">Share</button>':'')+
+    '<button id="copy">Copy challenge</button><p id="message" role="status"></p>')
+  const field=el('content').querySelector('textarea')
+  field.value=challenge(game)
+  field.onclick=()=>field.select()
+  if(el('send')) el('send').onclick=()=>share(game,true)
+  el('copy').onclick=()=>share(game)
 }
 
 export function results(game,next){

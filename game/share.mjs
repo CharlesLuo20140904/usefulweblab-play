@@ -2,7 +2,7 @@ import {el} from './ui.mjs'
 import {time,title} from './puzzle.mjs'
 import {track} from './metrics.mjs'
 
-function challenge(game){
+export function challenge(game){
   const url=new URL('./',location.href)
   url.search=new URLSearchParams({garden:game.seed,utm_source:'player',utm_medium:'share',utm_campaign:'sproutway'})
   return url.href
@@ -12,7 +12,8 @@ function summary(game) {
 }
 export async function share(game,native=false){
   const url=challenge(game)
-  const text='🌼 Sproutway · '+title(game.seed)+'\n'+summary(game)+'\nCan you water all 25 tiles?'
+  const score=game.won?'\n'+summary(game):''
+  const text='🌼 Sproutway · '+title(game.seed)+score+'\nCan you water all 25 tiles?'
   try{
     if(native) await navigator.share({title:'Sproutway',text,url})
     else await navigator.clipboard.writeText(text+'\n'+url)

@@ -2,7 +2,7 @@ import {day,turns,hint,flow,root,time} from './puzzle.mjs'
 import {restore,save,read,write,linkSeed,fresh} from './storage.mjs'
 import {mount,paint,notice,dialog,show,el,icon} from './ui.mjs'
 import {track,privacy} from './metrics.mjs'
-import {history as showStats,confirmAction,results} from './panels.mjs'
+import {history as showStats,confirmAction,results,invite} from './panels.mjs'
 
 const initial=linkSeed(location.href)
 let game=restore(initial)
@@ -119,7 +119,8 @@ el('sound').onclick=()=>{
   beep()
 }
 el('result').onclick=result
-el('help').onclick=el('about').onclick=()=>show('How to play',el('rules').innerHTML)
+el('help').onclick=()=>show('How to play',el('rules').innerHTML)
+el('invite').onclick=()=>invite(game)
 el('stats').onclick=showStats
 el('privacy').onclick=privacy
 document.addEventListener('visibilitychange',()=>{ tick(); save(game) })

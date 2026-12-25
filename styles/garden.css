@@ -79,3 +79,7 @@ header{margin:0 auto;width:100%}
 footer{margin-top:auto;align-self:center}
 footer button{text-shadow:0 0 4px #f5ffe1,0 0 8px #f5ffe1}
 @media(max-width:600px){.scenery{background-size:125% 100%}main{padding-top:clamp(10px,calc(13svh - 80px),65px)}}
+#consent{font-size:13px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px 15px;padding:5px 14px;background:#fffdeb}
+#consent button{min-height:36px;border:none;box-shadow:none;background:none;text-decoration:underline}
+@media(max-width:460px){footer button{font-size:13px;padding-inline:7px}#consent{padding-block:8px}}
+@media(max-width:345px){nav button{padding:5px 8px}.tools{gap:4px}}

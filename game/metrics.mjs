@@ -22,6 +22,9 @@ function start(){
   document.head.append(script)
 }
 start()
+el('consent').hidden=read('analytics',null)!==null || !!navigator.globalPrivacyControl
+el('accept').onclick=()=>choose(true)
+el('decline').onclick=()=>choose(false)
 export function track(name,game,extra={}){
   if(enabled()) tag('event','sprout_'+name,{game_mode:game.seed<0?'practice':'daily',...extra})
 }
@@ -36,7 +39,8 @@ function choose(allow){
       if(name.startsWith('sprout')) document.cookie=name+'=;Max-Age=0;Path=/;Secure'
     }
   }
-  privacy()
+  el('consent').hidden=true
+  if(el('choice')) privacy()
 }
 export function privacy(){
   show('Privacy',el('policy').innerHTML)
