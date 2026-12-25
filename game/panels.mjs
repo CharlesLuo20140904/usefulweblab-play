@@ -1,0 +1,47 @@
+import {date,day,title,time} from './puzzle.mjs'
+import {stats,read} from './storage.mjs'
+import {show,el,dialog} from './ui.mjs'
+import {share,image} from './share.mjs'
+import {privacy} from './metrics.mjs'
+
+function scores(metrics) {
+  return '<div class="metrics">'+Object.entries(metrics).map(([name,n])=>
+    '<span><b>'+n+'</b>'+name+'</span>').join('')+'</div>'
+}
+
+export function history(){
+  const {days,longest,history,streak}=stats()
+  const recent=days.slice(0,14).map(d=>{
+    const {ms,moves,hints}=history[d]
+    return '<tr><td>'+date(d)+'</td><td>'+time(ms)+'</td><td>'+moves+'</td><td>'+hints+'</td></tr>'
+  })
+  show('Daily stats',scores({Solved:days.length,Streak:streak,Best:longest})+
+    (recent.length?'<table><thead><tr><th>Date (UTC)</th><th>Time</th><th>Moves</th><th>Hints</th></tr></thead><tbody>'+
+    recent.join('')+'</tbody></table>':'<p>Finish today’s garden to start your streak.</p>')+
+    '<small>Recent daily gardens on this browser. Practice is separate.</small>')
+}
+
+export function confirmAction(text,action){
+  show(text,'<p class="center">This changes the current garden.</p><button id="yes" class="primary">Continue</button><button id="no">Cancel</button>')
+  el('yes').onclick=()=>{ dialog.close(); action() }
+  el('no').onclick=()=>dialog.close()
+}
+
+export function results(game,next){
+  const {seed,ms,moves,hints}=game
+  const daily=seed===day()
+  const note=daily?'New garden at midnight UTC · Streak '+stats().streak: 'Try another garden'
+  const invite=read('analytics',null)===null&&!navigator.globalPrivacyControl
+  show('In full bloom!', '<img src="./assets/mark.svg" alt="">'+title(seed)+
+    scores({Time:time(ms),Moves:moves,Hints:hints})+
+    (navigator.share?'<button id="native" class="primary">Share challenge</button>':'')+
+    '<button id="share" class="primary">Copy challenge link</button>'+
+    '<button id="download">Save score image</button><p id="message" role="status"></p>'+
+    '<button id="next">'+(seed>=0&&!daily?'Play today’s garden':'Play more · Practice')+'</button>'+
+    '<small>'+note+'</small>'+(invite?'<div class="consent"><button id="opt">Optional analytics settings</button></div>':''))
+  if(invite) el('opt').onclick=privacy
+  if(el('native')) el('native').onclick=()=>share(game,true)
+  el('share').onclick=()=>share(game)
+  el('download').onclick=()=>image(game).catch(()=>el('message').textContent='Try Share challenge instead.')
+  el('next').onclick=()=>{dialog.close();next(seed>=0&&!daily)}
+}

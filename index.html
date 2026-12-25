@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sproutway — Daily Water Puzzle | Rotate Paths to Grow Flowers</title>
+<meta name="description" content="Play Sproutway, a free daily pipe puzzle. Rotate the garden paths, connect the spring and make every flower bloom. One shared puzzle daily and unlimited practice.">
+<meta name="theme-color" content="#abe3f5">
+<link rel="canonical" href="https://charlesluo20140904.github.io/usefulweblab-play/">
+<link rel="icon" href="./assets/mark.svg">
+<link rel="stylesheet" href="./styles/garden.css">
+<link rel="stylesheet" href="./styles/dialog.css">
+<meta property="og:title" content="Sproutway · Can you water the whole garden?">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://charlesluo20140904.github.io/usefulweblab-play/">
+<meta property="og:image" content="https://charlesluo20140904.github.io/usefulweblab-play/assets/preview.png">
+<meta property="og:description" content="A fresh little logic puzzle every day. Rotate the paths to make every flower bloom.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoGame","name":"Sproutway","url":"https://charlesluo20140904.github.io/usefulweblab-play/","genre":"Logic puzzle","gamePlatform":"Web browser","inLanguage":"en","isAccessibleForFree":true,"image":"https://charlesluo20140904.github.io/usefulweblab-play/assets/preview.png"}
+</script>
+<script type="module" src="./game/main.mjs"></script>
+</head>
+<body>
+<div class="scenery" aria-hidden="true"></div>
+<header>
+<nav aria-label="Game mode">
+<button id="daily" aria-pressed="true"><i data-icon="day"></i>Daily</button>
+<button id="practice" aria-pressed="false"><i data-icon="practice"></i>Practice</button>
+</nav>
+<div class="tools">
+<button id="sound" aria-label="Sound" title="Sound" aria-pressed="false"><i data-icon="mute"></i></button>
+<button id="stats" aria-label="Statistics" title="Statistics"><i data-icon="chart"></i></button>
+<button id="help" aria-label="How to play" title="How to play"><i data-icon="help"></i></button>
+</div>
+</header>
+<main>
+<h1><img src="./assets/mark.svg" alt="" width="68" height="68">Sproutway</h1>
+<p class="intro">Rotate the paths to water every tile.</p>
+<noscript>Enable JavaScript to play the daily water puzzle.</noscript>
+<section class="frame" aria-label="Garden puzzle">
+<div class="meters">
+<strong id="number"></strong>
+<span><i data-icon="time"></i><time id="timer">00:00</time></span>
+<span><i data-icon="turn"></i><b id="moves">0</b> moves</span>
+</div>
+<div id="board" role="group" aria-label="Rotate a path with Enter or Space, navigate with arrows"></div>
+<div class="actions">
+<button id="undo"><i data-icon="undo"></i>Undo</button>
+<button id="reset"><i data-icon="reset"></i>Reset</button>
+<button id="hint"><i data-icon="bulb"></i>Hint</button>
+</div>
+<button id="result" class="primary" hidden>View results</button>
+</section>
+<div id="progress" role="status"></div>
+<button id="new" hidden>New practice garden</button>
+<p id="warning" hidden>Storage is unavailable. Progress will last only in this tab.</p>
+</main>
+<footer><button id="about">How to play</button><span>·</span><button id="privacy">Privacy &amp; analytics</button></footer>
+<dialog aria-labelledby="heading">
+<button id="close" aria-label="Close"><i data-icon="close"></i></button>
+<h2 id="heading"></h2>
+<div id="content"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<template id="rules">
+<p>Tap a tile to turn it clockwise. Start at the blue spring in the middle. Line up two openings and water flows across.</p>
+<p>Water all 25 tiles at once to win. Each sleeping bud opens into a flower when the water reaches it. Bud tiles turn too!</p>
+<p><b>Try the edges first.</b> A path facing a wall can’t carry water. A hint turns one tile into place. Undo counts as a move. Reset keeps your time, moves and hints.</p>
+<p>Use arrow keys to move, Space or Enter to turn. Your timer starts on the first turn and pauses when you leave the tab.</p>
+<p>Everyone gets the same daily puzzle at midnight UTC. Practice and old gardens don’t extend your streak for today.</p>
+</template>
+<template id="policy">
+<p>Sproutway by Useful Web Lab runs in your browser. Your garden, streak, sound and privacy choices stay in local storage. Clearing site data removes them.</p>
+<p>GitHub Pages handles requests and may log IP addresses for security. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy</a>.</p>
+<p>If you allow Google Analytics, Google uses cookies to measure visits, referrals, starts, hints, completions and sharing actions. No ad personalization. You can change your choice here. <a href="https://policies.google.com/technologies/partner-sites">How Google uses data</a>.</p>
+<p id="choice"></p>
+<button id="allow" class="primary">Allow analytics</button>
+<button id="deny" class="secondary">Keep analytics off</button>
+</template>
+</body></html>

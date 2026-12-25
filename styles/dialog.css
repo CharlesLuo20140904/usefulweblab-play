@@ -1,0 +1,21 @@
+dialog{width:min(410px,94vw);max-height:90svh;color:var(--ink);padding:25px 23px 28px;background:var(--paper);border:3px solid var(--edge);border-radius:26px;box-shadow:0 6px var(--edge)}
+dialog::backdrop{background:#103c357a;backdrop-filter:blur(4px)}
+#close{position:absolute;right:9px;top:9px;min-height:38px;width:38px;border:none;box-shadow:none}
+h2{font:600 30px/1 Fredoka,sans-serif;margin:0 15px 18px}
+dialog p{font-size:16px;text-align:left;font-weight:700}
+a{color:#125b44}
+dialog button:not(#close),.primary{width:100%;margin-top:10px}
+.primary{background:var(--green);color:white}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);max-width:90vw;border-radius:16px;background:var(--deep);color:white;padding:10px 20px}
+#content img{display:block;width:90px;margin:8px auto}
+#content small{display:block;font-size:14px;margin:16px 0 4px}
+#content .center{text-align:center}
+#content textarea{width:100%;min-height:110px;margin-top:8px;font:inherit}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:6px 2px;border-bottom:1px solid #c5d6bc}
+.metrics{display:flex;justify-content:space-around;margin:16px 0;gap:5px}
+.metrics b{display:block;font:600 27px Fredoka,sans-serif}
+.metrics span{font-size:14px}
+#content #message{font-size:14px;text-align:center}
+#content .consent{display:flex;align-items:center;gap:6px;justify-content:center}
+#content .consent button{width:auto;font-size:14px;margin:0;background:transparent;border:none;box-shadow:none;text-decoration:underline}
