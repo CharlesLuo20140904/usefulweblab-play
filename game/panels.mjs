@@ -3,6 +3,7 @@ import {stats,read} from './storage.mjs'
 import {show,el,dialog} from './ui.mjs'
 import {share,image,challenge} from './share.mjs'
 import {privacy} from './metrics.mjs'
+import {outcome,resultTime} from './sprint.mjs'
 
 function scores(metrics) {
   return '<div class="metrics">'+Object.entries(metrics).map(([name,n])=>
@@ -42,14 +43,14 @@ export function invite(game){
 export function results(game,next){
   const {seed,ms,moves,hints}=game
   const daily=seed===day()
-  const note=daily?'New garden at midnight UTC · Streak '+stats().streak: 'Try another garden'
+  const note=game.race?outcome(game):daily?'New garden at midnight UTC · Streak '+stats().streak: 'Try another garden'
   const invite=read('analytics',null)===null&&!navigator.globalPrivacyControl
-  show('In full bloom!', '<img src="./assets/mark.svg" alt="">'+title(seed)+
-    scores({Time:time(ms),Moves:moves,Hints:hints})+
+  show('In full bloom!', '<img src="./assets/mark.svg" alt="">'+(game.race?'60s sprint':title(seed))+
+    scores({Time:game.race?resultTime(ms):time(ms),Moves:moves,Hints:hints})+
     (navigator.share?'<button id="native" class="primary">Share challenge</button>':'')+
     '<button id="share" class="primary">Copy challenge link</button>'+
     '<button id="download">Save score image</button><p id="message" role="status"></p>'+
-    '<button id="next">'+(seed>=0&&!daily?'Play today’s garden':'Play more · Practice')+'</button>'+
+    '<button id="next">'+(game.race?'New sprint':seed>=0&&!daily?'Play today’s garden':'Play more · Practice')+'</button>'+
     '<small>'+note+'</small>'+(invite?'<div class="consent"><button id="opt">Optional analytics settings</button></div>':''))
   if(invite) el('opt').onclick=privacy
   if(el('native')) el('native').onclick=()=>share(game,true)

@@ -15,6 +15,7 @@ if(location.protocol==='http:' && location.hostname==='play.usefulweblab.com'){
 <link rel="icon" href="./assets/mark.svg">
 <link rel="stylesheet" href="./styles/garden.css">
 <link rel="stylesheet" href="./styles/dialog.css">
+<link rel="stylesheet" href="./styles/sprint.css">
 <meta property="og:title" content="Sproutway · Can you water the whole garden?">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://play.usefulweblab.com/">
@@ -57,7 +58,8 @@ if(location.protocol==='http:' && location.hostname==='play.usefulweblab.com'){
 </div>
 <button id="result" class="primary" hidden>View results</button>
 </section>
-<div id="progress" role="status"></div>
+<div id="runbar"><div id="progress" role="status"></div><button id="sprint">60s sprint</button></div>
+<div id="pace" hidden></div>
 <button id="new" hidden>New practice garden</button>
 <p id="warning" hidden>Storage is unavailable. Progress will last only in this tab.</p>
 </main>
@@ -76,7 +78,8 @@ if(location.protocol==='http:' && location.hostname==='play.usefulweblab.com'){
 <p>Tap a tile to turn it clockwise. Start at the blue spring in the middle. Line up two openings and water flows across.</p>
 <p>Water all 25 tiles at once to win. Each sleeping bud opens into a flower when the water reaches it. Bud tiles turn too!</p>
 <p><b>Try the edges first.</b> A path facing a wall can’t carry water. A hint turns one tile into place. Undo counts as a move. Reset keeps your time, moves and hints.</p>
-<p>Use arrow keys to move, Space or Enter to turn. Your timer starts on the first turn and pauses when you leave the tab.</p>
+<p>Use arrow keys to move, Space or Enter to turn. Your timer starts on the first turn. Daily and practice timers pause when you leave the tab.</p>
+<p><b>60s sprint</b> gives you one minute with no hints. The clock keeps running in the background. You can still finish in overtime or retry. Share a finish under 60 seconds to set a time for a friend to beat.</p>
 <p>Everyone gets the same daily puzzle at midnight UTC. Practice and old gardens don’t extend your streak for today.</p>
 </template>
 <template id="policy">

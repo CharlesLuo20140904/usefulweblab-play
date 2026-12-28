@@ -1,12 +1,14 @@
-import {day,turns,hint,flow,root,time} from './puzzle.mjs'
+import {day,turns,hint,flow,root} from './puzzle.mjs'
+import {sprintParams,sprintLink,pulse} from './sprint.mjs'
+import {raceView,countdown} from './race-view.mjs'
 import {restore,save,read,write,linkSeed,fresh} from './storage.mjs'
 import {mount,paint,notice,dialog,show,el,icon} from './ui.mjs'
 import {track,privacy} from './metrics.mjs'
 import {history as showStats,confirmAction,results,invite} from './panels.mjs'
 
 const initial=linkSeed(location.href)
-let game=restore(initial)
-let practice=initial<0?initial:read('practice',{})?.seed || fresh()
+let game=restore(initial,sprintParams(location.href,initial))
+let practice=initial<0&&!game.race?initial:read('practice',{})?.seed || fresh()
 let today=day()
 let last=performance.now()
 let sound=read('sound',false)
@@ -35,28 +37,35 @@ function soundIcon(){
 
 function tick(){
   const now=performance.now()
-  if(game.moves && !game.won && !pauses) game.ms+=now-last
+  if(game.moves && game.race) pulse(game)
+  else if(game.moves && !game.won && !pauses) game.ms+=now-last
   last=now
   pauses=document.hidden || dialog.open
-  el('timer').textContent=time(game.ms)
+  countdown(game)
   if(game.moves && !game.won && now-lastSave>1500) {
     save(game)
     lastSave=now
   }
   if(today!==day()){
     today=day()
-    paint(game)
+    draw()
     if(game.seed>=0) notice('A new garden is ready. Select Daily to play.')
   }
 }
-function openGarden(seed) {
+function draw(index){
+  paint(game,index)
+  raceView(game)
+}
+function openGarden(seed,race=null) {
   save(game)
-  game=restore(seed)
+  game=restore(seed,race,!!race)
+  if(race) save(game)
   last=performance.now()
   pauses=document.hidden
-  if(seed<0) practice=seed
-  window.history.replaceState(null,'',location.pathname)
-  paint(game)
+  if(seed<0 && !race) practice=seed
+  const url=race?sprintLink(location.href,seed,race.target):location.pathname
+  window.history.replaceState(null,'',url)
+  draw()
 }
 
 function finish(){
@@ -65,10 +74,11 @@ function finish(){
   setTimeout(()=>{if(completed===game && !dialog.open) result()},440)
 }
 function update(i){
+  pulse(game)
   game.moves++
   game.won=flow(game.board).size===25
   save(game)
-  paint(game,i)
+  draw(i)
   beep(game.won)
   if(game.moves===1) track('start',game)
   if(game.won) finish()
@@ -88,11 +98,17 @@ function turn(i,help=false){
   update(i)
 }
 function result(){
-  results(game,toDaily=>openGarden(toDaily?day():game.seed<0?fresh():practice))
+  results(game,toDaily=>game.race?openGarden(fresh(),{target:0}):openGarden(toDaily?day():game.seed<0?fresh():practice))
 }
 
 el('daily').onclick=()=>{if(game.seed!==day()) openGarden(day())}
-el('practice').onclick=()=>{if(game.seed>=0) openGarden(practice)}
+el('practice').onclick=()=>{if(game.seed>=0||game.race) openGarden(practice)}
+el('sprint').onclick=()=>{
+  const retry=game.race && game.moves>0
+  const race=()=>openGarden(retry?game.seed:fresh(),{target:retry?game.target:0})
+  if(game.race && game.moves && !game.won) confirmAction('Restart sprint?',race)
+  else race()
+}
 el('new').onclick=()=>{
   const next=()=>openGarden(fresh())
   if(game.moves && !game.won) confirmAction('Replace practice?',next)
@@ -110,7 +126,7 @@ el('reset').onclick=()=>confirmAction('Reset paths?',()=>{
   game.board=game.initial.slice()
   game.undo=[]
   save(game)
-  paint(game)
+  draw()
 })
 el('sound').onclick=()=>{
   sound=!sound
@@ -128,6 +144,6 @@ window.addEventListener('pagehide',()=>save(game))
 window.addEventListener('pageshow',()=>{last=performance.now()})
 dialog.onclose=tick
 mount(turn)
-paint(game)
+draw()
 soundIcon()
 setInterval(tick,200)

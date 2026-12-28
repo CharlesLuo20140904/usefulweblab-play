@@ -75,7 +75,7 @@ h1{font-size:clamp(40px,11vw,56px);-webkit-text-stroke:6px #fffdeb}
 html{min-height:100%;background:#6ec387}
 body{min-height:100vh;min-height:100dvh;background:transparent;display:flex;flex-direction:column}
 .scenery{height:100%;background-repeat:no-repeat}
-header{margin:0 auto;width:100%}
+header{margin:0 auto;width:100%;position:relative;z-index:1}
 footer{margin-top:auto;align-self:center}
 footer button{text-shadow:0 0 4px #f5ffe1,0 0 8px #f5ffe1}
 @media(max-width:600px){.scenery{background-size:125% 100%}main{padding-top:clamp(10px,calc(13svh - 80px),65px)}}

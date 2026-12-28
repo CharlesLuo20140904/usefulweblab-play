@@ -26,7 +26,7 @@ el('consent').hidden=read('analytics',null)!==null || !!navigator.globalPrivacyC
 el('accept').onclick=()=>choose(true)
 el('decline').onclick=()=>choose(false)
 export function track(name,game,extra={}){
-  if(enabled()) tag('event','sprout_'+name,{game_mode:game.seed<0?'practice':'daily',...extra})
+  if(enabled()) tag('event','sprout_'+name,{game_mode:game.race?'sprint':game.seed<0?'practice':'daily',...extra})
 }
 
 function choose(allow){
