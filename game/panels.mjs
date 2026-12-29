@@ -2,7 +2,7 @@ import {date,day,title,time} from './puzzle.mjs'
 import {stats,read} from './storage.mjs'
 import {show,el,dialog} from './ui.mjs'
 import {share,image,challenge} from './share.mjs'
-import {privacy} from './metrics.mjs'
+import {privacy,track} from './metrics.mjs'
 import {outcome,resultTime} from './sprint.mjs'
 import {comparison,dailyNote} from './duel/comparison.mjs'
 
@@ -29,6 +29,18 @@ export function confirmAction(text,action){
   el('no').onclick=()=>dialog.close()
 }
 
+function watchCopies(game){
+  const url=challenge(game)
+  for(const node of el('content').querySelectorAll('textarea, #message')){
+    node.oncopy=event=>{
+      const field=event.target
+      if(!event.isTrusted || !(field instanceof HTMLTextAreaElement)) return
+      const selected=field.value.slice(field.selectionStart,field.selectionEnd)
+      if(selected.includes(url)) track('share',game,{method:'manual_copy'})
+    }
+  }
+}
+
 export function invite(game){
   const info=game.won && (!game.race||game.ms<60000)?'Your score travels with this link. No solution is included.':'Send the same puzzle without revealing the answer.'
   show('Challenge a friend','<p>'+info+'</p>'+
@@ -38,6 +50,7 @@ export function invite(game){
   const field=el('content').querySelector('textarea')
   field.value=challenge(game)
   field.onclick=()=>field.select()
+  watchCopies(game)
   if(el('send')) el('send').onclick=()=>share(game,true)
   el('copy').onclick=()=>share(game)
 }
@@ -55,6 +68,7 @@ export function results(game,next){
     '<button id="download">Save score card</button><p id="message" role="status"></p>'+
     '<button id="next">'+(game.race?'New sprint':seed>=0&&!daily?'Play today’s garden':'Play more · Practice')+'</button>'+
     (invite?'<div class="consent"><button id="opt">Optional analytics settings</button></div>':''))
+  watchCopies(game)
   if(invite) el('opt').onclick=privacy
   if(el('native')) el('native').onclick=()=>share(game,true)
   el('share').onclick=()=>share(game)

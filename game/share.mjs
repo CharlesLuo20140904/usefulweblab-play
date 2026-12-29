@@ -19,7 +19,9 @@ function manualCopy(text){
   area.value=text
   area.setAttribute('aria-label','Challenge to copy')
   el('message').replaceChildren('Select and copy this challenge:',area)
+  area.focus()
   area.select()
+  area.scrollIntoView({block:'nearest'})
 }
 export async function share(game,native=false){
   const url=challenge(game)
