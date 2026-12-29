@@ -1,0 +1,203 @@
+body{--board:min(451px,calc(100vw - 48px),max(255px,calc(100svh - 412px)))}
+body:has(#pace:not([hidden])){--board:min(451px,calc(100vw - 48px),max(240px,calc(100svh - 438px)))}
+main{margin:0;padding-top:clamp(7px,calc(9svh - 55px),40px)}
+.intro{margin:9px auto 14px;max-width:96vw;text-wrap:balance}
+#runbar{margin-top:16px}
+@media(min-width:1000px) and (min-height:741px){
+  main{margin-top:-54px;padding-top:clamp(4px,calc(12svh - 93px),60px)}
+  body{--board:min(460px,calc(100svh - 416px))}
+  body:has(#pace:not([hidden])){--board:min(460px,calc(100svh - 446px))}
+  h1{font-size:clamp(50px,7svh,70px)}
+  .meters{height:43px}
+  header{padding-top:18px}
+  .intro{margin-bottom:12px}
+}
+@media(max-width:999px){
+  nav i{display:none}
+  nav button{padding-inline:10px;font-size:14px}
+  .tools{gap:6px}
+  .tools button{width:37px;min-height:37px}
+  header{padding-inline:10px}
+  #consent{gap:0 6px}
+  #consent span{font-size:12px}
+}
+@media(max-width:560px){
+  .intro{font-size:15px;margin:8px auto 12px}
+  #progress,#sprint,#runbar #progress{padding-inline:11px;font-size:14px}
+  .actions,#result{margin-top:9px}
+  #consent{padding:4px 7px}
+  .meters{gap:6px}
+  .meters strong{font-size:17px}
+  .meters #par{font-size:12px}
+  header{padding-top:10px}
+  #pace:not([hidden]){margin-top:7px;font-size:13px}
+}
+@media(max-width:374px){
+  nav{padding:3px}
+  nav button{font-size:13px;padding-inline:6px}
+  header{padding-inline:6px}
+  .tools{gap:4px}
+  .tools button{width:34px;min-height:34px}
+  .meters{font-size:12px}
+  .meters strong{font-size:15px}
+  #runbar{gap:6px}
+  #runbar #progress,#sprint{font-size:13px;padding-inline:7px}
+  #extras button{font-size:13px;padding-inline:8px}
+}
+@media(max-height:805px) and (max-width:999px){
+  body,body:has(#pace:not([hidden])){--board:min(410px,calc(100vw - 46px),max(216px,calc(100svh - 389px)))}
+  header{padding-top:7px}
+  h1{font-size:37px}
+  main{padding-top:10px}
+  .intro{font-size:14px;margin:6px auto 9px}
+  .frame{padding:0 9px 11px}
+  .meters{height:35px}
+  #meter{margin-top:7px;height:6px}
+  #extras{margin-top:8px}
+  footer{padding-block:2px}
+  #runbar{margin-top:13px}
+}
+@media(max-height:680px) and (max-width:559px){
+  body,body:has(#pace:not([hidden])){--board:min(calc(100vw - 38px),max(212px,calc(100svh - 352px)))}
+  main{padding-top:7px}
+  h1{font-size:31px}
+  .intro{margin:5px auto 7px}
+  .actions button,#result{min-height:36px;font-size:14px}
+  #extras button,#sprint,footer button{min-height:31px}
+  #consent span{font-size:11px}
+  #consent{padding-block:2px}
+  body:has(#pace:not([hidden])) #extras{display:none}
+  .meters{height:31px}
+  .meters strong{font-size:14px}
+  .meters{padding:0;font-size:12px}
+}
+@media(min-width:560px) and (max-height:740px), (min-width:700px) and (max-width:999px) and (orientation:landscape){
+  body{
+    display:grid;grid-template-columns:min(46vw,450px) calc(var(--board) + 34px);
+    column-gap:clamp(10px,4vw,64px);align-content:center;justify-content:center;justify-items:center;
+  }
+  body,body:has(#pace:not([hidden])){--board:min(451px,calc(48vw - 40px),calc(100svh - 150px))}
+  main{display:contents}
+  header,h1,.intro,#runbar,#pace,#extras,#warning,footer,#consent{grid-column:1}
+  .frame{grid-column:2;grid-row:1/11;margin:0;align-self:center;padding-inline:10px}
+  header{padding:0;justify-content:center;gap:12px}
+  nav button{font-size:14px;padding:5px 9px}
+  nav i{display:none}
+  h1{margin-top:clamp(8px,4svh,26px);font-size:clamp(34px,5vw,56px)}
+  .intro{margin:9px auto 0;font-size:16px}
+  #consent{border-radius:14px}
+  footer{margin:6px 0 0;padding:0}
+  #pace:not([hidden]){margin-top:9px}
+  .tools{gap:5px}
+  .tools button{width:36px;min-height:36px}
+  .meters{height:39px}
+}
+@media(min-width:560px) and (max-width:760px) and (max-height:740px){
+  header{flex-wrap:wrap;gap:6px}
+  nav button{font-size:12px;padding-inline:6px}
+  nav{padding:2px}
+  .tools button{width:31px;min-height:31px}
+  #runbar #progress,#sprint,#extras button{font-size:12px;padding-inline:7px}
+  footer button{font-size:12px;padding-inline:4px}
+  #runbar{gap:5px}
+  .actions i,.meters i{display:none}
+  .meters{font-size:12px;padding:0;gap:4px}
+  .meters strong{font-size:14px}
+}
+@media(min-width:560px) and (max-height:475px){
+  body,body:has(#pace:not([hidden])){--board:min(calc(100svh - 113px),calc(48vw - 32px))}
+  h1{font-size:31px;margin-top:8px}
+  .intro{font-size:14px;margin-top:5px}
+  #extras,#pace:not([hidden]){margin-top:6px}
+  #runbar{margin-top:9px}
+  .frame{padding-bottom:9px}
+  #runbar #progress,#sprint,#extras button,footer button{min-height:30px;font-size:13px;padding:3px 6px}
+  .meters{height:33px;font-size:12px;padding:0;gap:4px}
+  .meters strong{font-size:14px}
+  .meters i,.actions i{display:none}
+  .actions,#result{margin-top:7px}
+  .actions button,#result{min-height:35px;font-size:14px}
+  #pace:not([hidden]){font-size:12px;padding:2px 6px}
+  #consent{font-size:11px;line-height:1.15;padding:3px}
+  #consent button{min-height:28px}
+  footer button{font-size:12px}
+}
+@media(min-width:1000px) and (min-height:741px),(min-width:560px) and (orientation:portrait) and (min-height:741px){
+  #runbar,#extras{display:inline-flex;vertical-align:middle;margin:16px 4px 0}
+  #pace:not([hidden]){margin:8px auto 0}
+  main:has(#pace:not([hidden])){display:grid;justify-content:center;grid-template-columns:auto auto;column-gap:9px}
+  main:has(#pace:not([hidden]))>*{grid-column:1/-1}
+  main:has(#pace:not([hidden])) #runbar{grid-column:1;margin-inline:0}
+  main:has(#pace:not([hidden])) #extras{grid-column:2;grid-row:4;margin-inline:0}
+  main:has(#pace:not([hidden])) #pace{grid-row:5}
+  #runbar #progress,#sprint,#extras button{min-height:36px;font-size:14px}
+  footer{padding:3px 0}
+}
+@media(min-width:1000px) and (max-height:980px) and (min-height:741px){
+  body:has(#pace:not([hidden])){--board:min(445px,calc(100svh - 472px))}
+  main{padding-top:5px}
+  .actions{margin-top:10px}
+}
+@media(max-width:999px){
+  #consent .long{display:none}
+  #consent button{padding-inline:7px}
+}
+@media(min-height:741px) and (max-width:999px) and (orientation:portrait){
+  body:has(#pace:not([hidden])){--board:min(426px,calc(100vw - 44px),max(246px,calc(100svh - 484px)))}
+}
+@media(max-width:559px) and (max-height:900px){
+  #extras{margin-top:7px}
+  #extras button,#sprint{min-height:32px;padding-block:2px}
+  #consent,footer{padding-block:1px}
+  .meters{height:32px}
+  .actions,#result{margin-top:6px}
+  #meter{margin-top:6px}
+  footer button{min-height:31px}
+  #runbar{margin-top:11px}
+  .frame{padding-bottom:9px}
+  #consent button{padding-block:1px}
+}
+@media(max-width:559px) and (min-height:681px) and (max-height:900px){
+  body{--board:min(calc(100vw - 48px),calc(100svh - 418px))}
+  body:has(#pace:not([hidden])){--board:min(calc(100vw - 48px),calc(100svh - 452px))}
+}
+@media(max-width:559px) and (max-height:680px){
+  body,body:has(#pace:not([hidden])){--board:min(calc(100vw - 48px),calc(100svh - 370px))}
+  .actions i{display:none}
+  .actions button{font-size:13px}
+  .actions{gap:5px}
+  .intro{font-size:13px}
+}
+@media(min-width:560px) and (max-height:425px){
+  header{align-self:end}
+  body:has(#pace:not([hidden])) #extras{display:none}
+  #consent button{padding-inline:4px}
+  #consent span{font-size:11px}
+}
+@media(max-width:559px) and (min-height:806px) and (max-height:900px){
+  h1{font-size:43px}
+  main{padding-top:12px}
+}
+@media(min-width:560px) and (max-height:360px){
+  .meters{gap:2px}
+  .meters #par{font-size:11px}
+  .meters strong{font-size:12px}
+}
+@media(min-width:560px) and (max-width:999px) and (orientation:portrait) and (min-height:741px){
+  body{--board:min(451px,calc(100svh - 442px))}
+  body:has(#pace:not([hidden])){--board:min(451px,calc(100svh - 478px))}
+  h1{font-size:44px}
+  header{padding-top:11px}
+  main{padding-top:13px}
+  .intro{margin-bottom:10px;font-size:16px}
+  .meters{height:40px}
+  .actions,#result{margin-top:10px}
+}
+@media(max-width:559px) and (min-height:901px){
+  body{--board:min(451px,calc(100vw - 48px),calc(100svh - 510px))}
+  body:has(#pace:not([hidden])){--board:min(451px,calc(100vw - 48px),calc(100svh - 550px))}
+}
+@media(max-width:400px), (max-height:480px) and (max-width:740px){
+  .meters span{gap:3px}
+  .meters{gap:5px}
+}

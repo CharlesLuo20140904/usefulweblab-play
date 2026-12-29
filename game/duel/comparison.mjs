@@ -12,7 +12,8 @@ export function comparison(game){
   const table='<table class="duel"><thead><tr><th>Player</th><th>Time</th><th>Moves</th><th>Hints</th></tr></thead>'+
     '<tbody>'+row('You',game,race)+row('Friend',rival,race)+'</tbody></table>'
   const delta=game.moves-rival.moves
-  const label=delta===0?'Same number of moves':count(Math.abs(delta),'move')+(delta<0?' fewer':' more')
+  const assisted=game.hints||rival.hints
+  const label=assisted?'Hints used · friendly play':delta===0?'Same number of moves':count(Math.abs(delta),'move')+(delta<0?' fewer':' more')
   return table+'<strong class="delta">'+label+'</strong>'
 }
 

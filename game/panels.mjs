@@ -1,9 +1,11 @@
 import {date,day,title,time} from './puzzle.mjs'
-import {stats,read} from './storage.mjs'
+import {stats,read,unlocked} from './storage.mjs'
 import {show,el,dialog} from './ui.mjs'
 import {share,image,challenge} from './share.mjs'
 import {privacy,track} from './metrics.mjs'
 import {outcome,resultTime} from './sprint.mjs'
+import {challengeName,total} from './journey/levels.mjs'
+import {starLine} from './journey/garden.mjs'
 import {comparison,dailyNote} from './duel/comparison.mjs'
 
 function scores(metrics) {
@@ -23,8 +25,8 @@ export function history(){
     '<small>'+dailyNote(streak)+'</small><small>Recent daily gardens on this browser. Practice is separate.</small>')
 }
 
-export function confirmAction(text,action){
-  show(text,'<p class="center">This changes the current garden.</p><button id="yes" class="primary">Continue</button><button id="no">Cancel</button>')
+export function confirmAction(text,action,detail='This changes the current garden.'){
+  show(text,'<p class="center">'+detail+'</p><button id="yes" class="primary">Continue</button><button id="no">Cancel</button>')
   el('yes').onclick=()=>{ dialog.close(); action() }
   el('no').onclick=()=>dialog.close()
 }
@@ -55,23 +57,37 @@ export function invite(game){
   el('copy').onclick=()=>share(game)
 }
 
-export function results(game,next){
+function nextLabel(game){
+  if(game.clip)return 'Try the full 60s sprint'
+  if(game.level===total)return 'See my garden'
+  if(game.level&&game.level>unlocked())return 'Play level '+unlocked()
+  if(game.level)return 'Next level'
+  if(game.race)return 'New sprint'
+  return game.seed>=0&&game.seed!==day()?'Play today’s garden':'Play more · Practice'
+}
+function summary(game){
   const {seed,ms,moves,hints}=game
-  const daily=seed===day()
-  const note=game.race?outcome(game):daily?dailyNote(stats().streak):'Try another garden'
+  const note=game.race?outcome(game):seed===day()?dailyNote(stats().streak):''
+  const caption=game.race?'60s sprint':challengeName(game)||title(seed)
+  const medal=game.level?starLine(game):''
+  const score=scores({Time:game.race?resultTime(ms):time(ms),Moves:moves,Hints:hints})
+  return '<img src="./assets/mark.svg" alt="">'+caption+medal+(comparison(game)||score)+
+    (note?'<small>'+note+'</small>':'')
+}
+export function results(game,next,replay){
   const invite=read('analytics',null)===null&&!navigator.globalPrivacyControl
-  show('In full bloom!', '<img src="./assets/mark.svg" alt="">'+(game.race?'60s sprint':title(seed))+
-    (comparison(game)||scores({Time:game.race?resultTime(ms):time(ms),Moves:moves,Hints:hints}))+
-    '<small>'+note+'</small>'+
-    (navigator.share?'<button id="native" class="primary">Share challenge</button>':'')+
-    '<button id="share" class="primary">Copy challenge link</button>'+
+  show('In full bloom!',summary(game)+
+    '<button id="next" class="primary">'+nextLabel(game)+'</button>'+
+    (game.par?'<button id="replay">Play again</button>':'')+
+    (navigator.share?'<button id="native">Share challenge</button>':'')+
+    '<button id="share">Copy challenge link</button>'+
     '<button id="download">Save score card</button><p id="message" role="status"></p>'+
-    '<button id="next">'+(game.race?'New sprint':seed>=0&&!daily?'Play today’s garden':'Play more · Practice')+'</button>'+
     (invite?'<div class="consent"><button id="opt">Optional analytics settings</button></div>':''))
   watchCopies(game)
-  if(invite) el('opt').onclick=privacy
-  if(el('native')) el('native').onclick=()=>share(game,true)
+  if(invite)el('opt').onclick=privacy
+  if(el('native'))el('native').onclick=()=>share(game,true)
   el('share').onclick=()=>share(game)
   el('download').onclick=()=>image(game).catch(()=>el('message').textContent='Try Share challenge instead.')
-  el('next').onclick=()=>{dialog.close();next(seed>=0&&!daily)}
+  el('next').onclick=()=>{dialog.close();next()}
+  if(el('replay'))el('replay').onclick=()=>{dialog.close();replay()}
 }

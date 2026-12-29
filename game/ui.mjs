@@ -1,5 +1,6 @@
 import {label,tile} from './art.mjs'
-import {flow,root,time,title,day} from './puzzle.mjs'
+import {challengeName,introFor} from './journey/levels.mjs'
+import {flow,hint,spring,time,title,day} from './puzzle.mjs'
 
 export const el=id=>document.getElementById(id)
 const icons={
@@ -21,10 +22,14 @@ export function icon(name) {
 }
 document.querySelectorAll('i').forEach(i=>i.innerHTML=icon(i.dataset.icon))
 
-export function mount(onTurn){
-  const cells = Array.from({length:25},(_,i)=>{
+let onTurn,side=5
+export function mount(handler){onTurn=handler}
+function grid(n,origin){
+  side=n
+  el('board').style.setProperty('--side',n)
+  const cells = Array.from({length:n*n},(_,i)=>{
     const b=document.createElement('button')
-    b.tabIndex=i===root?0:-1
+    b.tabIndex=i===origin?0:-1
     b.onclick=()=>onTurn(i)
     b.onkeydown=event=>navigate(event,i)
     b.onfocus=()=>cells.forEach(c=>c.tabIndex=c===b?0:-1)
@@ -34,39 +39,70 @@ export function mount(onTurn){
 }
 
 function navigate(event,i){
-  const dir={ArrowUp:-5,ArrowDown:5,ArrowLeft:-1,ArrowRight:1}[event.key]
+  const dir={ArrowUp:-side,ArrowDown:side,ArrowLeft:-1,ArrowRight:1}[event.key]
   if(!dir) return
   event.preventDefault()
-  if(Math.abs(dir)===1 && Math.floor(i/5)!==Math.floor((i+dir)/5)) return
+  if(Math.abs(dir)===1 && Math.floor(i/side)!==Math.floor((i+dir)/side)) return
   el('board').children[i+dir]?.focus()
 }
 
+function renderCell(b,g,i,water,guide,changed){
+  const m=g.board[i],wet=water.has(i),origin=spring(g.board),spin=changed===i
+  const id=[m,wet,origin].join(':')
+  const option=g.clip==='choice'&&!g.won?'ABC'[[1,9,16].indexOf(i)]:null
+  b.className=[wet?'wet':'',spin?'flip':'',guide===i?'guide':''].join(' ')
+  b.setAttribute('aria-disabled',g.won||i===origin||m===15)
+  if(option)b.dataset.option=option
+  else delete b.dataset.option
+  b.setAttribute('aria-label',(option?option+'. ':'')+label(m,i,wet,side,origin))
+  if(b.dataset.id===id)return
+  const newlyWet=!b.dataset.id?.includes(':true:')&&wet&&changed>=0
+  b.dataset.id=id
+  b.innerHTML=tile(m,i,wet,origin)
+  if(newlyWet){
+    const rank=[...water].indexOf(i)
+    b.style.setProperty('--delay',Math.min(420,rank*26)+'ms')
+    b.classList.add('flowing')
+  }
+}
+
+function coach(game){
+  const {level,moves,won,board,answer}=game
+  if(won||!level||level>2||(level===2&&moves>0))return -1
+  return hint(board,answer)
+}
+
+function progress(game,water){
+  const n=game.board.length
+  const past=game.seed>=0&&game.seed!==day()
+  el('progress').textContent=(past?'Past · ':'')+water.size+' / '+n+' watered'
+  el('meter').style.setProperty('--fill',water.size/n*100+'%')
+  el('meter').classList.toggle('complete',game.won)
+  el('board').classList.toggle('celebrate',game.won)
+  el('board').dataset.mode=game.clip||game.level||'classic'
+}
+
 export function paint(game,changed=-1) {
-  const {board,moves,seed,ms,won,undo}=game
-  const water=flow(board)
-  board.forEach((mask,i)=>{
-    const b=el('board').children[i]
-    const wet=water.has(i)
-    const id=mask+':'+wet
-    b.className=(wet?'wet ':'')+(changed===i?'flip':'')
-    b.setAttribute('aria-disabled',won || i===root || mask===15)
-    if(b.dataset.id===id) return
-    b.dataset.id=id
-    b.innerHTML=tile(mask,i,wet)
-    b.setAttribute('aria-label',label(mask,i,wet))
-  })
+  const {board,moves,seed,ms,won,undo,level,clip,race}=game
+  const water=flow(board),guide=coach(game)
+  if(el('board').childElementCount!==board.length)grid(Math.sqrt(board.length),spring(board))
+  Array.from(el('board').children).forEach((b,i)=>renderCell(b,game,i,water,guide,changed))
   el('timer').textContent=time(ms)
   el('moves').textContent=moves
   el('move-unit').textContent=moves===1?'move':'moves'
-  el('number').textContent=title(seed)
+  el('number').textContent=challengeName(game)||title(seed)
   el('daily').setAttribute('aria-pressed',seed>=0)
-  el('practice').setAttribute('aria-pressed',seed<0)
-  el('new').hidden=seed>=0
+  el('levels').setAttribute('aria-pressed',!!level)
+  const practice=seed<0&&!level&&!race&&!clip
+  el('practice').setAttribute('aria-pressed',practice)
+  el('new').hidden=!practice
   el('undo').disabled=!undo.length
   el('reset').disabled=!moves
+  el('reset').lastChild.textContent=clip?'Retry':'Reset'
   el('result').hidden=!won
   document.querySelector('.actions').hidden=won
-  el('progress').textContent=(seed>=0&&seed!==day()?'Past garden · ':'')+water.size+' / 25 tiles watered'
+  document.querySelector('.intro').textContent=introFor(game)
+  progress(game,water)
 }
 
 let timeout

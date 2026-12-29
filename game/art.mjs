@@ -20,18 +20,18 @@ function path(mask){
   return bends[mask] || ['V0','H100','V100','H0'].map((l,d)=>mask&1<<d?'M50 50'+l:'').join('')
 }
 
-export function tile(mask,index,wet) {
+export function tile(mask,index,wet,origin=root) {
   const d=path(mask)
   const channel=[['rim',34],['bank',27],['run',18]].map(([name,w])=>
     '<path class="'+name+'" stroke-width="'+w+'" d="'+d+'"/>').join('')
-  const face=index===root?drop:isBud(mask)?flower(index,wet):''
+  const face=index===origin?drop:isBud(mask)?flower(index,wet):''
   const bits=index%3===0?'<path fill="#9dcb7e" d="M15 21Q5 20 7 11Q16 12 15 21Q14 10 22 8Q25 18 15 21"/>':''
   return '<svg aria-hidden="true" viewBox="0 0 100 100">'+bits+
     '<g class="ditch" fill="none" stroke-linecap="round">'+channel+'</g>'+face+'</svg>'
 }
 
-export function label(mask,i,wet) {
-  const kind=i===root?'Fixed spring':isBud(mask)?(wet?'Bloom':'Bud'):'Path'
+export function label(mask,i,wet,n=5,origin=root) {
+  const kind=i===origin?'Fixed spring':isBud(mask)?(wet?'Bloom':'Bud'):'Path'
   const dirs=['north','east','south','west'].filter((_,d)=>mask&1<<d)
-  return 'Row '+(1+Math.floor(i/5))+', column '+(1+i%5)+'. '+kind+', '+dirs.join(' and ')+(wet?', watered':', dry')
+  return 'Row '+(1+Math.floor(i/n))+', column '+(1+i%n)+'. '+kind+', '+dirs.join(' and ')+(wet?', watered':', dry')
 }

@@ -9,13 +9,15 @@ if(location.protocol==='http:' && location.hostname==='play.usefulweblab.com'){
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sproutway — Daily Water Puzzle | Rotate Paths to Grow Flowers</title>
-<meta name="description" content="Play Sproutway, a free daily pipe puzzle. Rotate the garden paths, connect the spring and make every flower bloom. One shared puzzle daily and unlimited practice.">
+<meta name="description" content="Rotate paths to water every flower. Play 30 free pipe puzzles, a new daily garden and 60-second sprints. Save your progress in your browser. No account needed.">
 <meta name="theme-color" content="#abe3f5">
 <link rel="canonical" href="https://play.usefulweblab.com/">
 <link rel="icon" href="./assets/mark.svg">
 <link rel="stylesheet" href="./styles/garden.css">
 <link rel="stylesheet" href="./styles/dialog.css">
 <link rel="stylesheet" href="./styles/sprint.css">
+<link rel="stylesheet" href="./styles/journey.css">
+<link rel="stylesheet" href="./styles/compact.css">
 <meta property="og:title" content="Sproutway · Can you water the whole garden?">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://play.usefulweblab.com/">
@@ -31,7 +33,8 @@ if(location.protocol==='http:' && location.hostname==='play.usefulweblab.com'){
 <div class="scenery" aria-hidden="true"></div>
 <header>
 <nav aria-label="Game mode">
-<button id="daily" aria-pressed="true"><i data-icon="day"></i>Daily</button>
+<button id="levels" aria-pressed="true">Levels</button>
+<button id="daily" aria-pressed="false"><i data-icon="day"></i>Daily</button>
 <button id="practice" aria-pressed="false"><i data-icon="practice"></i>Practice</button>
 </nav>
 <div class="tools">
@@ -46,11 +49,12 @@ if(location.protocol==='http:' && location.hostname==='play.usefulweblab.com'){
 <noscript>Enable JavaScript to play the daily water puzzle.</noscript>
 <section class="frame" aria-label="Garden puzzle">
 <div class="meters">
-<strong id="number"></strong>
+<strong id="number"></strong><span id="par" hidden></span>
 <span><i data-icon="time"></i><time id="timer">00:00</time></span>
 <span><i data-icon="turn"></i><b id="moves">0</b> <span id="move-unit">moves</span></span>
 </div>
 <div id="board" role="group" aria-label="Rotate a path with Enter or Space, navigate with arrows"></div>
+<div id="meter" aria-hidden="true"></div>
 <div class="actions">
 <button id="undo"><i data-icon="undo"></i>Undo</button>
 <button id="reset"><i data-icon="reset"></i>Reset</button>
@@ -58,14 +62,17 @@ if(location.protocol==='http:' && location.hostname==='play.usefulweblab.com'){
 </div>
 <button id="result" class="primary" hidden>View results</button>
 </section>
-<div id="runbar"><div id="progress" role="status"></div><button id="sprint">60s sprint</button></div>
+<div id="runbar">
+<div id="progress" role="status"></div>
+<button id="sprint">60s sprint</button>
+</div>
 <div id="pace" hidden></div>
-<button id="new" hidden>New practice garden</button>
+<div id="extras"><button id="collection">My garden</button><button id="new" hidden>New practice</button></div>
 <p id="warning" hidden>Storage is unavailable. Progress will last only in this tab.</p>
 </main>
 <footer><button id="invite">Challenge a friend</button><span>·</span><button id="privacy">Privacy &amp; analytics</button></footer>
 <aside id="consent" hidden>
-  <span>Allow Google Analytics cookies to measure visits and gameplay?</span>
+  <span>Allow <span class="long">Google </span>Analytics cookies<span class="long"> for gameplay stats</span>?</span>
   <div><button id="accept">Allow</button><button id="decline">No thanks</button></div>
 </aside>
 <dialog aria-labelledby="heading">
@@ -75,19 +82,20 @@ if(location.protocol==='http:' && location.hostname==='play.usefulweblab.com'){
 </dialog>
 <div id="toast" role="status" hidden></div>
 <template id="rules">
-<p>Tap a tile to turn it clockwise. Start at the blue spring in the middle. Line up two openings and water flows across.</p>
-<p>Water all 25 tiles at once to win. Each sleeping bud opens into a flower when the water reaches it. Bud tiles turn too!</p>
-<p><b>Try the edges first.</b> A path facing a wall can’t carry water. A hint turns one tile into place. Undo counts as a move. Reset keeps your time, moves and hints.</p>
+<p>Tap a path to turn it clockwise. Connect the blue spring to every tile. Even sleeping buds can turn.</p>
+<p><b>Levels</b> starts small. Earn one star for finishing, two without hints and three for matching par without hints. Progress saves automatically in this browser. Open My garden to replay levels, collect flowers or back up progress. Shared levels ahead of yours are for practice until you unlock them.</p>
+<p><b>Daily and Practice</b> use all 25 tiles. Every path needs water at the same time.</p>
+<p><b>Try the edges first.</b> A path facing a wall can’t carry water. A hint turns one tile into place. Undo counts as a move. Reset keeps your time, moves and hints. In short challenges, Retry starts a fresh attempt.</p>
 <p>Use arrow keys to move, Space or Enter to turn. Your timer starts on the first turn. Daily and practice timers pause when you leave the tab.</p>
 <p><b>60s sprint</b> gives you one minute with no hints. The clock keeps running in the background. You can still finish in overtime or retry. Share a finish under 60 seconds to set a time for a friend to beat.</p>
 <p>Everyone gets the same daily puzzle at midnight UTC. Practice and old gardens don’t extend your streak for today.</p>
 <p>Share a completed garden to compare time, moves and hints. Scores are shared in the link, not verified by a server. The same garden resumes your saved progress.</p>
 </template>
 <template id="policy">
-<p>Sproutway by Useful Web Lab runs in your browser. Your garden, streak, sound and privacy choices stay in local storage. Clearing site data removes them.</p>
+<p>Sproutway by Useful Web Lab runs in your browser. Your boards, stars, streak, sound and choices stay in local storage. Back up your progress in My garden. Cookie choices are not transferred. Clearing site data removes them.</p>
 <p>GitHub Pages handles requests and may log IP addresses for security. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy</a>.</p>
 <p>Cloudflare delivers this site and may collect performance and security data independently of the Google Analytics setting. See <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare privacy</a>.</p>
-<p>If you allow Google Analytics, Google uses cookies to measure visits, referrals, starts, hints, completions and sharing actions. No ad personalization. You can change your choice here. <a href="https://policies.google.com/technologies/partner-sites">How Google uses data</a>.</p>
+<p>If you allow Google Analytics, Google uses cookies to measure visits, referrals, starts or resumes, first hint use, completions and sharing actions. Tracking starts only after consent. No ad personalization. You can change your choice here. <a href="https://policies.google.com/technologies/partner-sites">How Google uses data</a>.</p>
 <p id="choice"></p>
 <button id="allow" class="primary">Allow analytics</button>
 <button id="deny" class="secondary">Keep analytics off</button>

@@ -33,9 +33,24 @@ el('accept').onclick=()=>choose(true)
 el('decline').onclick=()=>choose(false)
 export function track(name,game,extra={}){
   if(!enabled()) return
-  const game_mode=game.race?'sprint':game.seed<0?'practice':'daily'
+  const game_mode=game.level?'level':game.clip?'clip':game.race?'sprint':game.seed<0?'practice':'daily'
   const source=game.rival||game.target?'friend':'solo'
-  tag('event',(itch?'itch_sprout_':'sprout_')+name,{game_mode,challenge_type:source,...context,...extra})
+  tag('event',(itch?'itch_sprout_':'sprout_')+name,{game_mode,challenge_type:source,level:game.level,clip:game.clip,...context,...extra})
+}
+
+const observed=new WeakSet()
+const played=new WeakSet()
+export function activity(game,isHint){
+  const ongoing=played.has(game)
+  played.add(game)
+  if(!enabled())return
+  if(!observed.has(game)){
+    observed.add(game)
+    const resumed=game.moves>1&&!ongoing
+    const entry=resumed?'saved':game.moves>1?'after_consent':'first_move'
+    track(resumed?'resume':'start',game,{entry})
+  }
+  if(isHint&&game.hints===1)track('hint',game)
 }
 
 function forgetCookies(){

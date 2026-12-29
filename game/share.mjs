@@ -1,3 +1,4 @@
+import {queryFor,challengeName} from './journey/levels.mjs'
 import {el} from './ui.mjs'
 import {title} from './puzzle.mjs'
 import {track} from './metrics.mjs'
@@ -7,7 +8,7 @@ import {scorecard} from './duel/card.mjs'
 
 export function challenge(game){
   const url=new URL('./',location.href)
-  url.search=new URLSearchParams({garden:game.seed,utm_source:'player',utm_medium:'share',utm_campaign:'sproutway'})
+  url.search=new URLSearchParams({...queryFor(game),utm_source:'player',utm_medium:'share',utm_campaign:'sproutway'})
   return withScore(game.race?sprintLink(url,game.seed,game.won?game.ms:0):url.href,game)
 }
 function summary(game) {
@@ -26,8 +27,8 @@ function manualCopy(text){
 export async function share(game,native=false){
   const url=challenge(game)
   const score=game.won?'\n'+summary(game):''
-  const prompt=game.won?'Can you beat my score?':'Can you water all 25 tiles?'
-  const text='🌼 Sproutway · '+(game.race?'60s sprint':title(game.seed))+score+'\n'+prompt
+  const prompt=game.hints?'Can you solve it without hints?':game.won?'Can you beat my score?':'Can you water every tile?'
+  const text='🌼 Sproutway · '+(game.race?'60s sprint':challengeName(game)||title(game.seed))+score+'\n'+prompt
   const payload=text+'\n'+url
   try{
     if(native) await navigator.share({title:'Sproutway',text,url})

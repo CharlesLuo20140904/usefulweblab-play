@@ -17,9 +17,13 @@ function random(seed) {
   }
 }
 
-function neighbor(i,d) {
-  if ((d===1 && i%5===4) || (d===3 && i%5===0)) return -1
-  return i + step[d]
+export const spring = board => {
+  const side=Math.sqrt(board.length)
+  return Math.floor(side/2)*(side+1)
+}
+function neighbor(i,d,n=5) {
+  if ((d===1 && i%n===n-1) || (d===3 && i%n===0)) return -1
+  return i + [-n,1,n,-1][d]
 }
 
 function garden(rand) {
@@ -42,10 +46,10 @@ function garden(rand) {
 }
 
 export function flow(board) {
-  const water = new Set([root])
+  const water = new Set([spring(board)])
   for (const i of water) {
     step.forEach((_,d)=>{
-      const j = neighbor(i,d)
+      const j = neighbor(i,d,Math.sqrt(board.length))
       if (board[i] & 1<<d && board[j] & 1<<(d^2)) water.add(j)
     })
   }
@@ -79,10 +83,10 @@ export function puzzle(seed) {
 }
 
 export function hint(board,answer) {
-  const seen = new Set([root])
+  const seen = new Set([spring(board)])
   for (const i of seen) {
     if(board[i]!==answer[i]) return i
-    step.forEach((delta,d)=>{ if(answer[i] & 1<<d) seen.add(i+delta) })
+    step.forEach((delta,d)=>{ if(answer[i] & 1<<d) seen.add(neighbor(i,d,Math.sqrt(board.length))) })
   }
   return -1
 }

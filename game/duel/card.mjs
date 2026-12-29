@@ -1,3 +1,4 @@
+import {challengeName} from '../journey/levels.mjs'
 import {title} from '../puzzle.mjs'
 import {count,duration} from './target.mjs'
 
@@ -45,13 +46,13 @@ export async function scorecard(game,href){
   ctx.font='650 84px Fredoka, sans-serif'
   ctx.fillText('Sproutway',540,232)
   ctx.font='800 37px Nunito, sans-serif'
-  ctx.fillText((game.race?'60s sprint':title(game.seed))+' · 25/25 tiles watered',540,293,840)
+  ctx.fillText((game.race?'60s sprint':challengeName(game)||title(game.seed))+' · All tiles watered',540,293,840)
   stats(ctx,game)
   ctx.font='600 46px Fredoka, sans-serif'
   ctx.fillText(game.hints?'Can you solve it without hints?':'Can you beat '+count(game.moves,'move')+'?',540,562,830)
   ctx.font='800 30px Nunito, sans-serif'
   const url=new URL(href)
-  const seed=url.searchParams.get('garden')
-  ctx.fillText(url.host+'/?garden='+seed+(game.race?'&race=60':''),540,625,830)
+  const key=game.level?'level':game.clip?'clip':'garden'
+  ctx.fillText(url.host+'/?'+key+'='+url.searchParams.get(key)+(game.race?'&race=60':''),540,625,830)
   return c.toDataURL()
 }

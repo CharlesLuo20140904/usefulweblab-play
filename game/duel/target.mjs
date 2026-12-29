@@ -1,3 +1,4 @@
+import {queryFor} from '../journey/levels.mjs'
 import {time} from '../puzzle.mjs'
 import {limit,resultTime} from '../sprint.mjs'
 
@@ -28,7 +29,8 @@ export function withScore(href,game){
 export function readTarget(url,game){
   const q=new URL(url).searchParams
   const key=game.race?'beat':'ms'
-  if(q.get('garden')!==String(game.seed)||q.has('race')!==game.race) return null
+  const [[field,val]]=Object.entries(queryFor(game))
+  if(q.get(field)!==String(val)||q.has('race')!==game.race)return null
   if(![key,'moves','hints'].every(k=>q.getAll(k).length===1 && /^\d{1,8}$/.test(q.get(k)))) return null
   return fields({race:game.race,ms:+q.get(key),moves:+q.get('moves'),hints:+q.get('hints')})
 }
