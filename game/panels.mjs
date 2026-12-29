@@ -4,6 +4,7 @@ import {show,el,dialog} from './ui.mjs'
 import {share,image,challenge} from './share.mjs'
 import {privacy} from './metrics.mjs'
 import {outcome,resultTime} from './sprint.mjs'
+import {comparison,dailyNote} from './duel/comparison.mjs'
 
 function scores(metrics) {
   return '<div class="metrics">'+Object.entries(metrics).map(([name,n])=>
@@ -19,7 +20,7 @@ export function history(){
   show('Daily stats',scores({Solved:days.length,Streak:streak,Best:longest})+
     (recent.length?'<table><thead><tr><th>Date (UTC)</th><th>Time</th><th>Moves</th><th>Hints</th></tr></thead><tbody>'+
     recent.join('')+'</tbody></table>':'<p>Finish today’s garden to start your streak.</p>')+
-    '<small>Recent daily gardens on this browser. Practice is separate.</small>')
+    '<small>'+dailyNote(streak)+'</small><small>Recent daily gardens on this browser. Practice is separate.</small>')
 }
 
 export function confirmAction(text,action){
@@ -29,7 +30,8 @@ export function confirmAction(text,action){
 }
 
 export function invite(game){
-  show('Challenge a friend','<p>Send this garden to a friend. You’ll both start with the same paths. No answers or progress are included.</p>'+
+  const info=game.won && (!game.race||game.ms<60000)?'Your score travels with this link. No solution is included.':'Send the same puzzle without revealing the answer.'
+  show('Challenge a friend','<p>'+info+'</p>'+
     '<textarea readonly aria-label="Garden link"></textarea>'+
     (navigator.share?'<button id="send" class="primary">Share</button>':'')+
     '<button id="copy">Copy challenge</button><p id="message" role="status"></p>')
@@ -43,15 +45,16 @@ export function invite(game){
 export function results(game,next){
   const {seed,ms,moves,hints}=game
   const daily=seed===day()
-  const note=game.race?outcome(game):daily?'New garden at midnight UTC · Streak '+stats().streak: 'Try another garden'
+  const note=game.race?outcome(game):daily?dailyNote(stats().streak):'Try another garden'
   const invite=read('analytics',null)===null&&!navigator.globalPrivacyControl
   show('In full bloom!', '<img src="./assets/mark.svg" alt="">'+(game.race?'60s sprint':title(seed))+
-    scores({Time:game.race?resultTime(ms):time(ms),Moves:moves,Hints:hints})+
+    (comparison(game)||scores({Time:game.race?resultTime(ms):time(ms),Moves:moves,Hints:hints}))+
+    '<small>'+note+'</small>'+
     (navigator.share?'<button id="native" class="primary">Share challenge</button>':'')+
     '<button id="share" class="primary">Copy challenge link</button>'+
-    '<button id="download">Save score image</button><p id="message" role="status"></p>'+
+    '<button id="download">Save score card</button><p id="message" role="status"></p>'+
     '<button id="next">'+(game.race?'New sprint':seed>=0&&!daily?'Play today’s garden':'Play more · Practice')+'</button>'+
-    '<small>'+note+'</small>'+(invite?'<div class="consent"><button id="opt">Optional analytics settings</button></div>':''))
+    (invite?'<div class="consent"><button id="opt">Optional analytics settings</button></div>':''))
   if(invite) el('opt').onclick=privacy
   if(el('native')) el('native').onclick=()=>share(game,true)
   el('share').onclick=()=>share(game)

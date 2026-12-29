@@ -57,6 +57,7 @@ export function paint(game,changed=-1) {
   })
   el('timer').textContent=time(ms)
   el('moves').textContent=moves
+  el('move-unit').textContent=moves===1?'move':'moves'
   el('number').textContent=title(seed)
   el('daily').setAttribute('aria-pressed',seed>=0)
   el('practice').setAttribute('aria-pressed',seed<0)

@@ -48,7 +48,7 @@ if(location.protocol==='http:' && location.hostname==='play.usefulweblab.com'){
 <div class="meters">
 <strong id="number"></strong>
 <span><i data-icon="time"></i><time id="timer">00:00</time></span>
-<span><i data-icon="turn"></i><b id="moves">0</b> moves</span>
+<span><i data-icon="turn"></i><b id="moves">0</b> <span id="move-unit">moves</span></span>
 </div>
 <div id="board" role="group" aria-label="Rotate a path with Enter or Space, navigate with arrows"></div>
 <div class="actions">
@@ -81,6 +81,7 @@ if(location.protocol==='http:' && location.hostname==='play.usefulweblab.com'){
 <p>Use arrow keys to move, Space or Enter to turn. Your timer starts on the first turn. Daily and practice timers pause when you leave the tab.</p>
 <p><b>60s sprint</b> gives you one minute with no hints. The clock keeps running in the background. You can still finish in overtime or retry. Share a finish under 60 seconds to set a time for a friend to beat.</p>
 <p>Everyone gets the same daily puzzle at midnight UTC. Practice and old gardens don’t extend your streak for today.</p>
+<p>Share a completed garden to compare time, moves and hints. Scores are shared in the link, not verified by a server. The same garden resumes your saved progress.</p>
 </template>
 <template id="policy">
 <p>Sproutway by Useful Web Lab runs in your browser. Your garden, streak, sound and privacy choices stay in local storage. Clearing site data removes them.</p>

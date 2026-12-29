@@ -5,9 +5,14 @@ import {restore,save,read,write,linkSeed,fresh} from './storage.mjs'
 import {mount,paint,notice,dialog,show,el,icon} from './ui.mjs'
 import {track,privacy} from './metrics.mjs'
 import {history as showStats,confirmAction,results,invite} from './panels.mjs'
+import {readTarget,withScore,goalLine} from './duel/target.mjs'
+import {updateClock} from './duel/comparison.mjs'
 
 const initial=linkSeed(location.href)
 let game=restore(initial,sprintParams(location.href,initial))
+game.rival=readTarget(location.href,game)
+const intro=document.querySelector('.intro')
+const instruction=intro.textContent
 let practice=initial<0&&!game.race?initial:read('practice',{})?.seed || fresh()
 let today=day()
 let last=performance.now()
@@ -42,6 +47,7 @@ function tick(){
   last=now
   pauses=document.hidden || dialog.open
   countdown(game)
+  updateClock()
   if(game.moves && !game.won && now-lastSave>1500) {
     save(game)
     lastSave=now
@@ -53,17 +59,21 @@ function tick(){
   }
 }
 function draw(index){
+  intro.textContent=goalLine(game)||instruction
   paint(game,index)
   raceView(game)
 }
 function openGarden(seed,race=null) {
+  const rival=game.seed===seed && !!race===game.race ? game.rival : null
   save(game)
   game=restore(seed,race,!!race)
+  game.rival=rival
   if(race) save(game)
   last=performance.now()
   pauses=document.hidden
   if(seed<0 && !race) practice=seed
-  const url=race?sprintLink(location.href,seed,race.target):location.pathname
+  const sprint=race?sprintLink(location.href,seed,race.target):null
+  const url=race?withScore(sprint,{...rival,race:true,won:!!rival}):location.pathname
   window.history.replaceState(null,'',url)
   draw()
 }
